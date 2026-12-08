@@ -147,13 +147,13 @@ const areaForCase = new Map(cases.map(row => [row.id, row.closest('.group').data
 let selectedId = '';
 let dialogTrigger = null;
 const pages = ['portfolio','map','distribution','method'];
-// Retain an explicit comparison preference only for the return trip to the model presentation.
-if(new URLSearchParams(location.search).get('compareChina')==='1'){
-  const back=document.querySelector('.e-mast .e-links a');
-  const destination=new URL(back.href);
-  destination.searchParams.set('compareChina','1');
-  back.href=destination.href;
-}
+// Carry the presentation settings on the return link. They do not filter case evidence.
+const incomingScope=new URLSearchParams(location.search);
+const presentationLink=document.querySelector('.e-mast .e-links a');
+const returnUrl=new URL(presentationLink.href);
+if(incomingScope.get('compareChina')==='1')returnUrl.searchParams.set('compareChina','1');
+if(incomingScope.get('includeUnknown')==='0')returnUrl.searchParams.set('includeUnknown','0');
+presentationLink.href=returnUrl.href;
 const hero = all('[data-hero]');
 const teamNames = new Map(cases.map(row=>[row.id,all('.record > ul > li > div:first-child > b',row).map(el=>el.textContent.trim())]));
 let activePage='portfolio';
